@@ -11,8 +11,8 @@ export const profile = {
   birthdayMonthDay: '--0717', // vCard 4.0 month/day only; no birth year.
   roles: 'Strategic Accounts & Business Development',
   website: 'https://drewcleaver.com',
-  portrait: '/images/drew-cleaver.jpg?v=5f101fe9df62',
-  shareImage: '/images/drew-cleaver-share.jpg?v=1d0463dbb778',
+  portrait: '/images/drew-cleaver.jpg?v=1f008b6e6d9c',
+  shareImage: '/images/drew-cleaver-share.jpg?v=90b51850bf78',
   email: 'drew@drewcleaver.com',
   bookingUrl: 'https://calendly.com/drewcleaver',
   linkedinUrl: 'https://www.linkedin.com/in/drewcleaver',
