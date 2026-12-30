@@ -2,20 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Invitation from '../components/Invitation.astro';
-import QuoteSample from '../components/QuoteSample.astro';
 import { Image } from 'astro:assets';
 import hanger from '../assets/work/higher-hangers.jpg';
 import wheel from '../assets/about/2023-10-07_ea_cota_rp_7785.jpeg';
 import { oilfieldSales } from '../data/experience';
 ---
-<Base title="Selected work" description="How I sold technical services one well at a time, negotiated manufacturing terms at Higher Hangers and built an interactive wholesale quoting prototype with AI.">
+<Base title="Selected work" description="How I sold oilfield services one well at a time, negotiated payment terms at Higher Hangers and tested an electric race car at COTA.">
   <div class="dc-wrap">
     <header class="work-head">
       <h1 class="display">Selected work.</h1>
       <nav aria-label="On this page">
         <a href="#oilfield">Enterprise sales</a>
         <a href="#terms">Higher Hangers</a>
-        <a href="#quote">AI prototype</a>
         <a href="#archives">Racing archives</a>
       </nav>
     </header>
@@ -49,22 +47,7 @@ import { oilfieldSales } from '../data/experience';
         <a class="dc-link" href="/about/#education">Where the invention started <Icon name="arrow"/></a>
       </div>
     </section>
-  </div>
-  <section class="prototype" id="quote" aria-labelledby="quote-title">
-    <div class="dc-wrap chapter">
-      <div class="copy">
-        <p class="dc-label">Independent AI-assisted prototype</p>
-        <h2 class="chapter-title" id="quote-title">From price sheet to quote request.</h2>
-        <p>I started with a three-column price sheet. A wholesale buyer still had to figure out the margin, calculate the cost of an order and type it all back into an email.</p>
-        <p>I used AI to build a mobile catalog that does the math and prepares an itemized request for a quote. The buyer sees the margin. The supplier gets the quantities and a clear question about price and delivery.</p>
-        <p>Try this smaller version with two fictional products. Change the quantities, then look at what the supplier would receive.</p>
-        <noscript><p>Turn on JavaScript to try the order calculator.</p></noscript>
-      </div>
-      <QuoteSample />
-    </div>
-  </section>
-  <div class="dc-wrap">
-    <section class="chapter" id="archives" aria-labelledby="archives-title">
+    <section class="chapter dc-rule" id="archives" aria-labelledby="archives-title">
       <div class="copy">
         <p class="dc-label">Racing archives</p>
         <h2 class="chapter-title" id="archives-title">At the track.</h2>
@@ -93,9 +76,12 @@ import { oilfieldSales } from '../data/experience';
 .chapter h2{margin-top:1.55rem}
 .chapter figure{margin-top:1.95rem}
 .chapter .copy>a{margin-top:1rem;color:var(--accent)}
-.prototype{background:#e9eee6}
-#archives h2,.prototype h2{margin-bottom:1.25rem}
+#archives h2{margin-bottom:1.25rem}
 #archives figure{margin:0}
-@media(min-width:850px){.chapter{grid-template-columns:42% 49%;gap:9%}.prototype .chapter,#archives{align-items:center}}
-@media(max-width:570px){.work-head nav{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .75rem}.work-head a{font-size:clamp(.77rem,3.55vw,.91rem);gap:.25rem}}
+@media(min-width:850px){.chapter{grid-template-columns:42% 49%;gap:9%}#archives{align-items:center}}
+@media(max-width:570px){
+  .work-head nav{flex-direction:column;gap:0;margin-top:1.3rem}
+  .work-head a{justify-content:space-between}
+  .work-head a+a{border-top:1px solid var(--color-border)}
+}
 </style>

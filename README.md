@@ -41,7 +41,7 @@ The build generates static files in `dist/`. Work on a feature branch and review
 - `src/pages/hello.astro`: mobile calling card for the permanent QR destination.
 - `src/pages/drew-cleaver.vcf.ts`: generated contact download from the shared profile.
 - `src/pages/contact.astro`: inquiry form and submission states. Category and budget are optional.
-- `src/pages/services.astro`: selected work, including a fictional wholesale order example. The original address is retained.
+- `src/pages/services.astro`: selected work in enterprise sales, manufacturing and motorsports. The original address is retained.
 - `src/pages/buildmine.astro`: public instant website starter, seven optional questions, local résumé import, and a public-content editor.
 - `src/data/buildmine.ts` and `src/scripts/buildmine.ts`: shared prompts, private project save/import, instant generation, review, sharing, and ZIP/HTML export.
 - `starter/core.mjs` and `src/lib/buildmine-kit.ts`: shared v2 rendering, public schema, private project schema, and portable kit.
