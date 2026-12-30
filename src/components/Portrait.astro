@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import { profile } from '../data/profile';
 import atTheWheel from '../assets/about/2023-10-07_ea_cota_rp_7785.jpeg';
 import family from '../assets/about/IMG_6020.jpeg';
 ---
 <section class="album" aria-label="Three photographs of my life and work" aria-roledescription="carousel">
   <div class="frames">
-    <img src="/images/drew-cleaver.jpg" alt="Drew Cleaver wearing glasses and a navy blazer" width="460" height="460" fetchpriority="high" />
+    <img src={profile.portrait} alt="Drew Cleaver smiling, wearing glasses and a light green blazer" width="460" height="460" fetchpriority="high" />
     <Image hidden src={atTheWheel} alt="Behind the wheel of the green number 718 at Circuit of the Americas" widths={[640,1080]} sizes="(max-width: 730px) 90vw, 460px" format="webp" loading="lazy" />
     <Image hidden src={family} alt="With my dad beside the No. 007 Aston Martin race car on the grid in Austin" widths={[540,920]} sizes="(max-width: 730px) 90vw, 460px" format="webp" loading="lazy" />
   </div>
