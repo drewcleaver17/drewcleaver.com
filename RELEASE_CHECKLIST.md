@@ -1,3 +1,19 @@
+# Professional profile · December 30, 2026
+
+Drew approved the professional profile with option A, Hanken Grotesk, for publication through the existing pull request and GitHub Pages workflow.
+
+- [x] Reconciled experience with the current two-page master. Verified unchanged PDF SHA-256 `e341136fe99228351e2a2614890b91334f5169c5bcc25f1a817788d29de69e38`, both local download paths, six link annotations and selectable text. All 292 résumé links on 283 pages use the matching version.
+- [x] Clean dependency install, production build and 251 tests passed, including the separate public contact suite. Rebuilt and repeated release, contact and browser checks for the final unlisted portfolio layout and accessible labels.
+- [x] Checked public profile pages at 320, 390, 430, 768 and 1440 CSS pixels in Chromium. Checked keyboard navigation, photo controls, mock quote calculations, optional contact fields, mobile and desktop downloads and simulated Formspree responses. The test sent no real messages.
+- [x] Matched the previous sitemap, generated route set and vCard. All 25 preserved archive pages passed integrity checks. Unlisted routes retain their discovery controls. Writing and analytics remain disabled.
+- [x] Owner approval for this exact release, including the PDF’s existing header and embedded links.
+- [ ] Confirm upstream base, run pull request checks, merge and observe Pages deployment. Recheck the live pages, both forms of /hello, saved contact, links and both public PDF hashes after cache refresh.
+- [ ] Real-device contact import, live inquiry receipt and calendar availability remain unverified.
+
+Historical records follow.
+
+---
+
 # About and résumé refresh — October 15, 2026
 
 - [x] Owner authorized implementation, PR/merge, and live release using the exact attached October 2026 PDF. This supersedes the older phone-redaction instruction for this file.

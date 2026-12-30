@@ -1,0 +1,87 @@
+---
+const products = [
+  { name: 'Canvas tool roll', cost: 24, retail: 48, qty: 12 },
+  { name: 'Waxed canvas tote', cost: 38, retail: 64, qty: 6 },
+];
+---
+<div class="sample" data-quote hidden>
+  <div class="ticket-head">
+    <h3>Wholesale order</h3>
+    <span>Sample data</span>
+  </div>
+  <p class="hint">Choose quantities to see your cost and potential gross margin at full retail.</p>
+  {products.map(({name,cost,retail,qty},i) => (
+    <div class="product" data-cost={cost} data-retail={retail}>
+      <div>
+        <label for={'qty-' + i}>{name}</label>
+        <p>${cost} wholesale · ${retail} retail</p>
+      </div>
+      <select id={'qty-' + i} aria-label={name + ' quantity'}>
+        {[0,6,12,18,24,36,48].map(n => <option value={n} selected={qty === n}>{n} units</option>)}
+      </select>
+    </div>
+  ))}
+  <div class="math" role="status" aria-live="polite" aria-atomic="true">
+    <div><span>Order cost</span><strong data-total>$516</strong></div>
+    <div><span>Gross margin</span><strong data-margin>46.3%</strong></div>
+  </div>
+  <p class="hint">Margin is gross profit divided by retail sales, before freight, fees or discounts.</p>
+  <details class="request">
+    <summary>Preview quote request</summary>
+    <p class="letter" data-request></p>
+  </details>
+  <p class="hint" data-note>Nothing is sent. Your margin stays out of the request.</p>
+</div>
+<script>
+  for (const sample of document.querySelectorAll<HTMLElement>('[data-quote]')) {
+    const products = Array.from(sample.querySelectorAll<HTMLElement>('.product'));
+    const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+    function refresh() {
+      let cost = 0, revenue = 0;
+      const lines: string[] = [];
+      for (const row of products) {
+        const count = Number(row.querySelector('select')!.value);
+        if (!count) continue;
+        const subtotal = count * Number(row.dataset.cost);
+        cost += subtotal;
+        revenue += count * Number(row.dataset.retail);
+        lines.push(count + ' × ' + row.querySelector('label')!.textContent + ' — ' + dollars.format(subtotal));
+      }
+      sample.querySelector('[data-total]')!.textContent = dollars.format(cost);
+      sample.querySelector('[data-margin]')!.textContent = revenue ? ((revenue - cost) * 100 / revenue).toFixed(1) + '%' : '—';
+      sample.querySelector('[data-request]')!.textContent = lines.length
+        ? ['Please confirm pricing, freight and earliest ship date for the following order.', '', ...lines, '', 'Estimated subtotal  ' + dollars.format(cost)].join('\n')
+        : 'Select at least one item to prepare a request.';
+      sample.querySelector('[data-note]')!.textContent = lines.length
+        ? 'Nothing is sent. Your margin stays out of the request.' : 'Select a quantity to get started.';
+    }
+    sample.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
+    sample.hidden = false;
+  }
+</script>
+<style>
+.sample{background:#fefefa;color:var(--color-ink);padding:clamp(1.2rem,3vw,2.5rem);border:1px solid var(--color-border);border-radius:6px}
+.ticket-head,.product,.math{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap}
+.ticket-head h3{font-size:1.95rem}
+.ticket-head span{font-size:.69rem;text-transform:uppercase;letter-spacing:.1em;font-weight:680;color:var(--accent)}
+.hint,.product p{font-size:.855rem;line-height:1.48;color:var(--color-muted)}
+.hint{margin-top:.72rem}
+.hint+.product{margin-top:1.45rem}
+.product{border-top:1px solid var(--color-border);padding-block:1.05rem}
+.product label{font-size:1rem;font-weight:630}
+.product select{font-size:1rem;background:white;min-height:46px;border:1px solid #809388;border-radius:4px;padding:.25rem .5rem;cursor:pointer}
+.math{border-top:1px solid var(--color-border);padding-top:1.1rem;justify-content:start;gap:1rem 14%}
+.math span,.math strong{display:block}
+.math span{font-size:.86rem}
+.math strong{font-size:clamp(1.5rem,2.35vw,2.1rem);font-weight:530;line-height:1.2;margin-top:.25rem;letter-spacing:-.04em;color:var(--accent)}
+.request{margin-top:1.3rem}
+.request summary{display:flex;align-items:center;justify-content:space-between;list-style:none;background:var(--green);color:var(--paper);padding:.85rem 1rem;min-height:52px;line-height:1.35;font-size:.95rem;font-weight:560;border-radius:4px;cursor:pointer}
+.request summary::-webkit-details-marker{display:none}
+.request summary::after{content:'+';font-size:1.2rem;line-height:1}
+.request[open] summary::after{content:'−'}
+.letter{white-space:pre-line;padding:1rem 0 .5rem;font-size:.93rem;user-select:all}
+@media(max-width:420px){.product select{width:100%}.math{gap:.8rem 10%}.math span{font-size:.8rem}.request summary{font-size:.88rem}}
+
+</style>

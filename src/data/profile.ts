@@ -9,7 +9,7 @@ export const profile = {
   contactLocation: `${address.city}, ${address.region}, ${address.country}`,
   address,
   birthdayMonthDay: '--0717', // vCard 4.0 month/day only; no birth year.
-  roles: 'Founder · Inventor · Racing driver',
+  roles: 'Strategic Accounts & Business Development',
   website: 'https://drewcleaver.com',
   email: 'drew@drewcleaver.com',
   bookingUrl: 'https://calendly.com/drewcleaver',
@@ -19,8 +19,8 @@ export const profile = {
   inquiryEndpoint: 'https://formspree.io/f/xqabokqn',
   contactFile: '/drew-cleaver.vcf',
   // First 12 characters of the PDF's SHA-256; refresh whenever the file changes.
-  resumeFile: '/Drew-Cleaver-Resume.pdf?v=ace60b033894',
-  description: 'Drew Cleaver is a founder and operator with experience in omnichannel commerce, enterprise technical account management, and motorsport. Explore his work or start a conversation.',
+  resumeFile: '/Drew-Cleaver-Resume.pdf?v=e341136fe992',
+  description: 'Strategic accounts and business development in Austin, Texas. I sold over $75 million in oilfield services and co-founded Higher Hangers.',
 } as const;
 
 // Saved contact links. The résumé remains on the website, outside this card.

@@ -1,35 +1,101 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Invitation from '../components/Invitation.astro';
+import QuoteSample from '../components/QuoteSample.astro';
+import { Image } from 'astro:assets';
+import hanger from '../assets/work/higher-hangers.jpg';
+import wheel from '../assets/about/2023-10-07_ea_cota_rp_7785.jpeg';
+import { oilfieldSales } from '../data/experience';
 ---
-<Base title="Work with me" description="Bring Drew a business decision, an idea, or a problem to think through. Founder advisory, practical AI, and open-ended projects.">
-  <div class="shell">
-    <section class="page-heading">
-      <p class="eyebrow">Work with me</p>
-      <h1 class="serif">Bring me what you're<br />trying to figure out.</h1>
-      <p class="lead">You can start with an idea, a messy situation, or a question. Tell me enough to understand it, and we'll work out whether I can help.</p>
-      <div class="actions"><a class="button" href="/contact/?reason=advisory">Start a conversation <span aria-hidden="true">↗</span></a></div>
+<Base title="Selected work" description="How I sold technical services one well at a time, negotiated manufacturing terms at Higher Hangers and built an interactive wholesale quoting prototype with AI.">
+  <div class="dc-wrap">
+    <header class="work-head">
+      <h1 class="display">Selected work.</h1>
+      <nav aria-label="On this page">
+        <a href="#oilfield">Enterprise sales</a>
+        <a href="#terms">Higher Hangers</a>
+        <a href="#quote">AI prototype</a>
+        <a href="#archives">Racing archives</a>
+      </nav>
+    </header>
+    <section class="chapter dc-rule" id="oilfield" aria-labelledby="oil-title">
+      <div>
+        <p class="dc-label">Enterprise sales</p>
+        <h2 class="chapter-title" id="oil-title">Winning the next well.</h2>
+      </div>
+      <div class="copy">
+        <p class="dc-lead">I sold over {oilfieldSales} in oilfield services across Baker Hughes and Weatherford. A lot of that came one job or a handful of wells at a time.</p>
+        <p>When we bid on the next well, the operator had a good reason to ask why they should pay more for a different approach. I had a question of my own. What did the last well produce?</p>
+        <p>At Weatherford, I used production data to help executives decide whether the extra output justified the higher price. As the mix shifted toward higher-margin services, annual profit in our Rocky Mountain territory grew from under $1 million to over $10 million in one year.</p>
+        <p>Getting invited back also depended on what happened between jobs. If a bill was wrong or a crew needed an answer, that was my account, too.</p>
+        <a class="dc-link" href="/about/#experience">My roles at both companies <Icon name="arrow"/></a>
+      </div>
     </section>
-    <div class="service-sections">
-      <section class="service-section">
-        <h2 class="serif">Founder advisory</h2>
-        <p>A second perspective on a business you are building or a decision in front of you. My background is in physical products, enterprise sales, e-commerce, and doing the work of running a business.</p>
-        <ul><li>Testing an idea before committing more to it.</li><li>Thinking through product, sales, and channel decisions.</li><li>Making sense of a problem and choosing the next step.</li></ul>
-      </section>
-      <section class="service-section">
-        <h2 class="serif">Practical projects</h2>
-        <p>Some conversations lead to something we can build: a useful AI workflow, a clearer e-commerce experience, or a personal website you can maintain and make your own.</p>
-        <p style="margin-top: 1rem">Describe the outcome you're after. If the work is a fit, we'll define a manageable scope together.</p>
-      </section>
-      <section class="service-section">
-        <h2 class="serif">Name your offer.</h2>
-        <p>I welcome pay-what-you-want proposals for advisory and project work. Share what a useful outcome would be worth to you, or leave the amount open and we'll discuss it. We agree on scope and price before work begins.</p>
-        <p style="margin-top: 1rem">Any software, domain, hardware, or ongoing support costs are discussed separately. Sending an inquiry doesn't commit either of us to an engagement.</p>
-      </section>
-      <section class="service-section">
-        <h2 class="serif">Something else?</h2>
-        <p>Partnerships, roles, media conversations, and questions that don't fit a menu are welcome too. There is no required budget or paid service to select.</p>
-        <a class="text-link" href="/contact/">Tell me what's on your mind <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
+    <section class="chapter dc-rule" id="terms" aria-labelledby="terms-title">
+      <div>
+        <p class="dc-label">Higher Hangers</p>
+        <h2 class="chapter-title" id="terms-title">Buying time.</h2>
+        <figure>
+          <Image class="dc-photo" src={hanger} widths={[480,840,1100]} sizes="(min-width:850px) 40vw, 90vw" format="webp" quality={90} loading="lazy" alt="A white Higher Hangers hanger with a short neck recessed between the shoulders"/>
+          <figcaption class="dc-caption">We lowered the hook into the hanger so clothes could hang higher in the closet.</figcaption>
+        </figure>
+      </div>
+      <div class="copy">
+        <p class="dc-lead">When I switched sides of the table, I learned how much a great price can cost you if you have to pay it too soon.</p>
+        <p>At Higher Hangers, I bought everything from software to ocean freight. We made our hangers in China and shipped them to the U.S. by sea. The longer our money sat in a container, the less we had available to place the next order.</p>
+        <p>I negotiated more than 120 days from the time we placed an order to the day we made the final payment. That gave us 30 to 60 days after delivery to sell inventory and use the proceeds to pay for that same inventory.</p>
+        <p>Today, when I look at a proposal, I want to know when the customer sees the benefit and when the money leaves their account. Those dates can matter as much as the number on the invoice.</p>
+        <a class="dc-link" href="/about/#education">Where the invention started <Icon name="arrow"/></a>
+      </div>
+    </section>
   </div>
+  <section class="prototype" id="quote" aria-labelledby="quote-title">
+    <div class="dc-wrap chapter">
+      <div class="copy">
+        <p class="dc-label">Independent AI-assisted prototype</p>
+        <h2 class="chapter-title" id="quote-title">From price sheet to quote request.</h2>
+        <p>I started with a three-column price sheet. A wholesale buyer still had to figure out the margin, calculate the cost of an order and type it all back into an email.</p>
+        <p>I used AI to build a mobile catalog that does the math and prepares an itemized request for a quote. The buyer sees the margin. The supplier gets the quantities and a clear question about price and delivery.</p>
+        <p>Try this smaller version with two fictional products. Change the quantities, then look at what the supplier would receive.</p>
+        <noscript><p>Turn on JavaScript to try the order calculator.</p></noscript>
+      </div>
+      <QuoteSample />
+    </div>
+  </section>
+  <div class="dc-wrap">
+    <section class="chapter" id="archives" aria-labelledby="archives-title">
+      <div class="copy">
+        <p class="dc-label">Racing archives</p>
+        <h2 class="chapter-title" id="archives-title">At the track.</h2>
+        <p>Spec Tesla Cup started with a question about what it would take to show up and race an electric car. TESLOCO explored a more personal approach to EV service.</p>
+        <p>These are the original project sites. We tested cars and hosted a paying driver. The broader race series and concierge service were proposals.</p>
+        <div class="dc-actions">
+          <a class="dc-link" href="/specteslacup/">Spec Tesla Cup <Icon name="arrow"/></a>
+          <a class="dc-link" href="/tesloco/">TESLOCO <Icon name="arrow"/></a>
+        </div>
+      </div>
+      <figure>
+        <Image class="dc-photo" src={wheel} widths={[480,840,1200]} sizes="(min-width:850px) 46vw,90vw" format="webp" quality={85} loading="lazy" alt="Behind the wheel of my green number 718 Tesla at COTA"/>
+      </figure>
+    </section>
+  </div>
+  <Invitation />
 </Base>
+<style>
+.work-head{padding-top:var(--section);padding-bottom:1.1rem}
+.work-head nav{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin-top:2rem}
+.work-head a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:560;gap:.55rem}
+.work-head a::after{content:'↓'}
+.work-head a:hover{text-decoration:underline}
+.chapter{padding-block:var(--section);display:grid;gap:1.6rem}
+.chapter>div{min-width:0}
+.chapter h2{margin-top:1.55rem}
+.chapter figure{margin-top:1.95rem}
+.chapter .copy>a{margin-top:1rem;color:var(--accent)}
+.prototype{background:#e9eee6}
+#archives h2,.prototype h2{margin-bottom:1.25rem}
+#archives figure{margin:0}
+@media(min-width:850px){.chapter{grid-template-columns:42% 49%;gap:9%}.prototype .chapter,#archives{align-items:center}}
+@media(max-width:570px){.work-head nav{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .75rem}.work-head a{font-size:clamp(.77rem,3.55vw,.91rem);gap:.25rem}}
+</style>

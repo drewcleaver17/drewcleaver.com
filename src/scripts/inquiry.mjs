@@ -4,10 +4,22 @@ export function initInquiry(document) {
   const status = document.querySelector('#form-status');
   const button = document.querySelector('#send-button');
   if (!form || !status || !button) return;
+  const readyButton = [...button.childNodes];
   const window = document.defaultView;
   const reason = form.querySelector('#reason');
   const requestedReason = new URLSearchParams(window.location.search).get('reason');
   if (reason && requestedReason && Array.from(reason.options).some(option => option.value === requestedReason)) reason.value = requestedReason;
+  const budget = form.querySelector('#project-budget');
+  if (reason && budget) {
+    const showBudget = () => {
+      budget.hidden = !['project', 'advisory'].includes(reason.value);
+      budget.querySelector('input').disabled = budget.hidden;
+    };
+    showBudget();
+    reason.addEventListener('change', showBudget);
+    form.addEventListener('reset', () => queueMicrotask(showBudget));
+    window.addEventListener('pageshow', showBudget);
+  }
   const requiredText = ['name', 'message'].map(id => form.querySelector(`#${id}`));
   for (const field of requiredText) field.addEventListener('input', () => field.setCustomValidity(''));
   form.addEventListener('submit', async event => {
@@ -40,7 +52,7 @@ export function initInquiry(document) {
       window.clearTimeout(timer);
       form.removeAttribute('aria-busy');
       button.disabled = false;
-      button.textContent = 'Send my message ↗';
+      button.replaceChildren(...readyButton);
       // Make the result discoverable to keyboard and screen-reader visitors.
       status.focus();
     }

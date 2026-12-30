@@ -1,15 +1,23 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
 ---
-<Base title="Start a conversation" description="Send Drew a question, a founder-advisory inquiry, or an idea for working together. Budget is optional; an open-ended message is welcome.">
-  <div class="shell">
-    <section class="page-heading">
-      <p class="eyebrow">Say hello</p>
-      <h1 class="serif">What's on<br />your mind?</h1>
-      <p class="lead">A business question, an idea, or just an introduction. A few sentences is plenty.</p>
+<Base title="Contact" description="Reach Drew Cleaver about full-time roles, introductions or a project. Email, send a message or schedule a conversation. Based in Austin and open to relocation.">
+  <div class="dc-wrap reach">
+    <section aria-labelledby="contact-title">
+      <p class="dc-label">Contact</p>
+      <h1 class="display" id="contact-title">Let’s talk.</h1>
+      <p class="dc-lead">If you’re hiring, I’d love to hear about the team and what you’d want me to take on first. Introductions, project ideas and racing questions are welcome, too.</p>
+      <nav aria-label="Direct contact">
+        <a href={'mailto:' + profile.email}><Icon name="mail"/> {profile.email} <Icon name="external" size={16} /></a>
+        <a href={profile.bookingUrl}><Icon name="calendar"/> Schedule a conversation <Icon name="external" size={16} /></a>
+        <a href="/hello/"><Icon name="download"/> Save my contact card <Icon name="arrow" size={16}/></a>
+      </nav>
+      <p class="availability">{profile.location} · Open to relocation and up to 100% travel</p>
     </section>
-    <div class="contact-grid">
+    <section aria-labelledby="form-title">
+      <h2 class="minor-title" id="form-title">Send a message</h2>
       <form class="inquiry-form" action={profile.inquiryEndpoint} method="POST" id="inquiry-form">
         <div class="honeypot" aria-hidden="true"><label for="website-check">Leave this empty</label><input id="website-check" type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
         <input type="hidden" name="_subject" value="New inquiry from drewcleaver.com" />
@@ -20,34 +28,46 @@ import { profile } from '../data/profile';
         <div class="field">
           <label for="reason">What brings you here? <span>Optional</span></label>
           <select id="reason" name="reason">
-            <option value="">No category needed</option>
-            <option value="advisory">Founder advisory</option>
-            <option value="project">Project or AI help</option>
-            <option value="opportunity">Collaboration or opportunity</option>
+            <option value="">Choose a topic</option>
+            <option value="opportunity">Full-time opportunity</option>
+            <option value="introduction">Introduction</option>
+            <option value="project">Project or collaboration</option>
+            <option value="advisory">Business question</option>
             <option value="other">Something else</option>
           </select>
         </div>
-        <div class="field"><label for="message">Your message</label><textarea id="message" name="message" required maxlength="10000" placeholder="What are you thinking about, building, or trying to figure out?"></textarea></div>
-        <div class="field">
-          <label for="price">An offer or budget <span>Optional</span></label>
-          <input id="price" name="price" maxlength="200" aria-describedby="price-help" placeholder="A number, a range, or let's discuss" />
-          <p class="field-help" id="price-help">For advisory or project work, pay-what-you-want proposals are welcome. Leave this blank for introductions, opportunities, or if you'd rather discuss it.</p>
+        <div class="field" id="project-budget">
+          <label for="price">Project budget <span>Optional</span></label>
+          <input id="price" name="price" maxlength="200" />
         </div>
+        <div class="field"><label for="message">Your message</label><textarea id="message" name="message" required maxlength="10000"></textarea></div>
         <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
-        <div><button type="submit" class="button" id="send-button">Send my message <span aria-hidden="true">↗</span></button><p class="field-help">An inquiry, not a commitment. No mailing-list signup.</p></div>
-        <noscript><p class="field-help">The form opens a confirmation page when submitted. You can also email me directly.</p></noscript>
+        <div class="submit-row"><button type="submit" class="dc-btn" id="send-button">Send my message <Icon name="arrow" size={18}/></button><a href="/privacy/">How I handle your information</a></div>
+        <noscript><p class="field-help">Formspree will open a confirmation page. You can also email me directly.</p></noscript>
       </form>
-      <aside class="contact-aside">
-        <h2 class="serif">A direct line.</h2>
-        <p>Prefer email? You can always reach me here.</p>
-        <a class="text-link" href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a>
-        <div style="margin-top: 2rem"><p>Or find a time to talk.</p><a class="text-link" href={profile.bookingUrl}>Schedule a conversation <span aria-hidden="true">↗</span></a></div>
-        <div style="margin-top: 2rem"><p>For paid work, we'll agree on scope and price together before starting.</p></div>
-      </aside>
-    </div>
+    </section>
   </div>
 </Base>
 <script>
   import { initInquiry } from '../scripts/inquiry.mjs';
   initInquiry(document);
 </script>
+
+<style>
+.reach{padding-block:var(--section);display:grid;gap:3.5rem}
+.reach section{min-width:0}
+h1{margin:1.6rem 0 1rem}
+h2{margin-bottom:1.65rem}
+nav{margin-block:1.55rem;max-width:24rem}
+nav a{display:flex;align-items:center;gap:.8rem;font-size:clamp(.94rem,1.7vw,1.06rem);font-weight:570;padding-block:.95rem;border-bottom:1px solid var(--color-border)}
+nav a:hover{text-decoration:underline}
+nav :global(svg:last-child){margin-left:auto}
+.availability{font-size:.91rem;color:var(--color-muted)}
+.submit-row{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+.submit-row a{font-size:.82rem;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted)}
+.field input,.field select,.field textarea{border-color:#778980;border-radius:5px}
+.form-pair,.field{min-width:0}
+.field label span{margin-left:.25rem}
+@media(min-width:850px){.reach{grid-template-columns:42% 49%;gap:9%}}
+@media(max-width:440px){.submit-row{gap:.3rem}.submit-row button{width:100%}.field textarea{min-height:135px}.inquiry-form,.form-pair{gap:1rem}}
+</style>
