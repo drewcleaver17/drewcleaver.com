@@ -1,6 +1,6 @@
 # drewcleaver.com
 
-Drew Cleaver's personal homepage, founder advisory, scheduling, and digital calling card.
+Drew Cleaver’s professional site, selected work, experience and digital contact card.
 
 Astro 6, Tailwind CSS 4, and MDX. Hosted on GitHub Pages using the existing GitHub Actions workflow.
 
@@ -24,7 +24,9 @@ Use Node.js 22.13 or later.
 ```sh
 npm ci
 npm run dev
+npm test
 npm run build
+node --test scripts/public-contact.test.mjs
 npm run preview
 ```
 
@@ -34,18 +36,18 @@ The build generates static files in `dist/`. Work on a feature branch and review
 
 - `src/data/profile.ts`: public identity, contact email, booking URL, and inquiry endpoint.
 - `src/data/experience.ts`: career highlights and dates, aligned with Drew's latest supplied résumé.
-- `public/Drew-Cleaver-Resume.pdf`: current public résumé download, published byte-for-byte from the October 2026 PDF at Drew’s explicit direction.
-- `src/pages/index.astro`: personal introduction, background, founder advisory, contact, scheduling, and open inquiry.
+- `public/Drew-Cleaver-Resume.pdf`: current public résumé download, copied byte-for-byte from the approved master.
+- `src/pages/index.astro`: professional introduction, manufacturing story, photography and contact.
 - `src/pages/hello.astro`: mobile calling card for the permanent QR destination.
 - `src/pages/drew-cleaver.vcf.ts`: generated contact download from the shared profile.
 - `src/pages/contact.astro`: inquiry form and submission states. Category and budget are optional.
-- `src/pages/services.astro`: work-with-me page; the existing URL is retained.
+- `src/pages/services.astro`: selected work, including a fictional wholesale order example. The original address is retained.
 - `src/pages/buildmine.astro`: public instant website starter, seven optional questions, local résumé import, and a public-content editor.
 - `src/data/buildmine.ts` and `src/scripts/buildmine.ts`: shared prompts, private project save/import, instant generation, review, sharing, and ZIP/HTML export.
 - `starter/core.mjs` and `src/lib/buildmine-kit.ts`: shared v2 rendering, public schema, private project schema, and portable kit.
 - `src/lib/site-preview.ts` and `src/pages/preview.astro`: legacy v1 compatibility and the shared snapshot viewer.
 - `docs/BUILDMINE_PILOT.md`: current architecture, privacy boundaries, licensing, verification and next-stage hosting design.
-- `src/layouts/Base.astro` and `src/styles/global.css`: shared navigation, metadata, responsive layout, and design.
+- `src/layouts/Base.astro`, `src/styles/global.css` and `src/styles/identity.css` for shared navigation, metadata, responsive layout, and design.
 - `src/features/writing/`: retained writing index and article templates.
 - `src/pages/writing/[...path].astro`: optional writing routes, disabled through `src/config/features.ts`.
 - `src/content/writing/`: approved posts only. New posts default to drafts. Working `.md` and `.mdx` files are ignored by Git.
@@ -73,7 +75,7 @@ When Drew explicitly approves publishing his own writing: copy only approved fin
 
 ## Updating the résumé
 
-Use the latest file supplied by Drew as the source for role titles, dates, employers, and figures. The October 15, 2026 instruction explicitly authorizes publishing that exact PDF, including its existing contact header, and supersedes the earlier phone-redaction requirement for this file. Do not regenerate or modify the supplied PDF. Replace `public/Drew-Cleaver-Resume.pdf`, update the SHA-256 prefix in `profile.resumeFile` to refresh cached downloads, and update the shared experience data. All active résumé links must use `profile.resumeFile`, including portfolio evidence. Build and check all links, then compare the live PDF’s full SHA-256 with the attachment. The unversioned URL remains a working legacy address; GitHub Pages currently serves assets with a ten-minute cache lifetime.
+Use the latest file supplied by Drew as the source for role titles, dates, employers, and figures. Confirm publication approval for the specific new version, including its header and embedded destinations. Do not regenerate or modify the supplied PDF. Replace `public/Drew-Cleaver-Resume.pdf`, update the SHA-256 prefix in `profile.resumeFile` and the full digest in `scripts/check-professional.mjs`, then reconcile the shared experience data. All active résumé links must use `profile.resumeFile`, including portfolio evidence. Build and check all links, then compare the live PDF’s full SHA-256 with the attachment. The unversioned URL remains a working legacy address; GitHub Pages currently serves assets with a ten-minute cache lifetime.
 
 SMS contact exchange is deferred: Drew requested free-only implementation, and the checked SMS verification services require paid usage or a billing-enabled plan. Do not add a paid service without authorization.
 

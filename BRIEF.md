@@ -1,4 +1,14 @@
-# Personal homepage and digital calling card
+# Professional profile and digital calling card
+
+## December 30, 2026 · Approved release
+
+Drew’s current brief supersedes historical audience, positioning and release approvals. Lead with strategic accounts, business development and full-time opportunities. Connect repeated technical sales to the buyer’s experience at Higher Hangers. Keep projects factual, label independent examples and keep unlisted work out of public discovery.
+
+Use the supplied two-page master unchanged. The sales total covers Baker Hughes and Weatherford together. Keep personal sales, portfolio revenue, team wins and territory profit distinct. The permanent contact route, saved card, integrations, publishing infrastructure, archives and writing controls remain in place. The existing services address now presents selected work.
+
+Drew reviewed the redesign, chose option A (self-hosted Hanken Grotesk) and authorized publication of this version. All approvals below apply only to their historical releases.
+
+## Historical briefs
 
 ## Analytics removal — September 21, 2026
 

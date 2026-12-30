@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import atTheWheel from '../assets/about/2023-10-07_ea_cota_rp_7785.jpeg';
+import family from '../assets/about/IMG_6020.jpeg';
+---
+<section class="album" aria-label="Three photographs of my life and work" aria-roledescription="carousel">
+  <div class="frames">
+    <img src="/images/drew-cleaver.jpg" alt="Drew Cleaver wearing glasses and a navy blazer" width="460" height="460" fetchpriority="high" />
+    <Image hidden src={atTheWheel} alt="Behind the wheel of the green number 718 at Circuit of the Americas" widths={[640,1080]} sizes="(max-width: 730px) 90vw, 460px" format="webp" loading="lazy" />
+    <Image hidden src={family} alt="With my dad beside the No. 007 Aston Martin race car on the grid in Austin" widths={[540,920]} sizes="(max-width: 730px) 90vw, 460px" format="webp" loading="lazy" />
+  </div>
+  <div class="album-line">
+    <p aria-live="polite" aria-atomic="true">
+      <span><b>01</b> Drew Cleaver</span>
+      <span hidden><b>02</b> At the wheel of #718</span>
+      <span hidden><b>03</b> My dad and me at COTA</span>
+    </p>
+    <div class="album-buttons" hidden>
+      <button type="button" aria-label="Previous photo"><Icon name="left" size={18}/></button>
+      <button type="button" aria-label="Next photo"><Icon name="arrow" size={18}/></button>
+    </div>
+  </div>
+</section>
+<script>
+  for (const album of document.querySelectorAll('.album')) {
+    const images = album.querySelectorAll('img');
+    const names = album.querySelectorAll('p span');
+    const controls = album.querySelector<HTMLElement>('.album-buttons')!;
+    let current = 0;
+    function step(by: number) {
+      current = (current + by + images.length) % images.length;
+      images.forEach((img, i) => {
+        img.hidden = i !== current;
+        names[i].toggleAttribute('hidden', img.hidden);
+      });
+    }
+    controls.hidden = false;
+    controls.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => step(i === 0 ? -1 : 1)));
+    controls.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+  }
+</script>
+<style>
+.album{min-width:0}
+.frames{aspect-ratio:1;overflow:hidden;border-radius:5px;background:#e3e1dc}
+.frames :global(img){width:100%;height:100%;object-fit:cover}
+.frames :global(img:last-child){object-position:center 61%}
+.album-line,.album-buttons,.album-line span,.album-line button{display:flex;align-items:center}
+.album-line{justify-content:space-between;gap:.5rem;padding-top:.65rem;margin-right:-.4rem}
+.album-line span{gap:.65rem;font-size:.89rem;font-weight:520;letter-spacing:-.01em;color:#40554b}
+.album-line b{display:inline-flex;align-items:center;gap:.85rem;color:var(--accent);font-weight:600;font-size:.76rem;font-variant-numeric:tabular-nums}
+.album-line b::after{content:'';width:1.8rem;height:1px;background:#abb9b0}
+.album-buttons{gap:.15rem}
+.album-line button{width:44px;height:44px;justify-content:center;cursor:pointer;position:relative}
+.album-line button::after{content:'';position:absolute;inset:4px;border:1px solid #b3bfb5;border-radius:50%}
+.album-line button:hover::after{border-color:currentColor;background:#184d3310}
+@media(max-width:420px){.album-line b::after{width:1rem}.album-line span,.album-line b{gap:.45rem}.album-line span{font-size:.8rem}}
+</style>

@@ -1,0 +1,16 @@
+---
+const paths = {
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  external: 'M5 19 19 5M6 5h13v13',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  pin: 'M19.3 10c0 5.1-7.3 11.4-7.3 11.4S4.7 15.1 4.7 10a7.3 7.3 0 1 1 14.6 0ZM14.7 10a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0Z',
+  left: 'M20 12H4m7-7-7 7 7 7',
+  mail: 'M2 5h20v14H2z M2 5l10 8L22 5',
+  calendar: 'M3 5h18v16H3z M3 10h18M8 3v4m8-4v4',
+  menu: 'M2 8h20M2 16h20',
+  close: 'M5 5l14 14M19 5 5 19',
+};
+interface Props { name: keyof typeof paths; size?: number }
+const {name, size = 19} = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]} /></svg>

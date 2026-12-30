@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+---
+<section class="dc-wrap invitation dc-rule" aria-labelledby="invitation-title">
+  <div>
+    <h2 id="invitation-title" class="chapter-title">Let’s talk.</h2>
+    <p>I’m looking for a full-time role in strategic account management, enterprise sales or business development. I’m especially interested in technology, energy and industrial services.</p>
+    <p class="based"><Icon name="pin" size={18}/> Austin, Texas · Open to relocation and up to 100% travel</p>
+  </div>
+  <div class="direct">
+    <a class="dc-link" href={'mailto:' + profile.email}>{profile.email} <Icon name="external"/></a>
+    <a class="dc-link" href={profile.bookingUrl}>Schedule a conversation <Icon name="external"/></a>
+    <a class="dc-link" href="/contact/">Send a message <Icon name="arrow"/></a>
+  </div>
+</section>
+<style>
+.invitation{display:grid;gap:1.8rem;padding-block:var(--section)}
+.invitation p{max-width:55ch;margin-top:1rem}
+.based{display:flex;align-items:center;gap:.52rem;font-size:.94rem;color:var(--color-muted)}
+.based :global(svg){flex-shrink:0}
+.direct{display:flex;flex-direction:column}
+.direct a{justify-content:space-between;gap:.35rem;font-size:clamp(.95rem,1.45vw,1.12rem);min-height:60px;border-bottom:1px solid var(--color-border)}
+@media(min-width:800px){.invitation{grid-template-columns:1.6fr 1fr;align-items:center;gap:8%}}
+</style>

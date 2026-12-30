@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import './check-lab.mjs';
 import './check-45north-list.mjs';
 import './check-cleaver2028.mjs';
+import { checkProfessionalSite, checkResumeLinks } from './check-professional.mjs';
 import { campaign, isLocalReview, includeCampaign } from '../src/data/cleaver2028.mjs';
 
 // This release intentionally has no public writing. Update this check only when
@@ -17,6 +18,7 @@ const files = directory => readdirSync(directory).flatMap(name => {
 });
 for (const file of files(root).filter(file => file.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
+  checkResumeLinks(html, file);
   // Drew authorized proposal links within the unlisted Lab only. Preserve the
   // original inbound-link protections for every other site route.
   if (!file.startsWith(join(root, '45north') + '/')) assert(!/<a\b[^>]*href=["'][^"']*\/45north(?:[\/?#"'])/i.test(html), '45 North must remain unlisted: ' + file);
@@ -54,6 +56,7 @@ for (const page of ['45north/index.html', 'preview/index.html', 'motorsport/inde
   assert(/name="robots" content="noindex, nofollow"/.test(html), 'Unlisted pages must ask search engines not to index them: ' + page);
 }
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+checkProfessionalSite(root, sitemap);
 assert(!/\/(45north|preview|writing|motorsport|racingresume|proofpath|tekmetric|metsicare|dpc|ufos)(?:\/|<)/.test(sitemap), 'Private/unlisted routes must stay out of the sitemap.');
 const ufoHtml = readFileSync(join(root, 'nhi/index.html'), 'utf8');
 const ufoData = JSON.parse(readFileSync(new URL('../src/data/ufos/timeline.json', import.meta.url), 'utf8'));

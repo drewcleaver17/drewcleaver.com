@@ -1,26 +1,37 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
 ---
 <Base title="Good to meet you" description="Stay in touch with Drew Cleaver. Save his contact, send an email, or get to know his work." compact>
   <div class="hello-wrap">
     <section class="hello-card" aria-labelledby="hello-title">
-      <div class="initials" aria-hidden="true">{profile.initials}</div>
-      <p class="eyebrow">{profile.name}</p>
-      <h1 id="hello-title" class="serif">Good to<br /><em>meet you.</em></h1>
-      <p class="intro">I'm Drew—a founder and operator with a background in e-commerce and enterprise technical accounts, an inventor, and a racing driver. Here's how to stay in touch.</p>
+      <img class="contact-photo" width="84" height="84" src="/images/drew-cleaver.jpg" alt="" />
+      <h1 id="hello-title">{profile.name}</h1>
+      <p class="intro">{profile.roles}</p>
+      <p class="hello-location">{profile.contactLocation}</p>
       <nav class="hello-actions" aria-label="Stay in touch with Drew">
-        <a class="button" href={profile.contactFile} download="Drew-Cleaver.vcf">Save My Contact Card <span aria-hidden="true">↓</span></a>
-        <a class="button" href={profile.bookingUrl}>Schedule a conversation <span aria-hidden="true">↗</span></a>
-        <a class="button" href="/contact/">Send an inquiry <span aria-hidden="true">↗</span></a>
-        <a class="button" href={`mailto:${profile.email}`}>Send me an email <span aria-hidden="true">↗</span></a>
-        <a class="button" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="button" href={profile.instagramUrl} target="_blank" rel="noopener noreferrer">Follow on Instagram <span aria-hidden="true">↗</span></a>
-        <a class="button" href="/about/">A little about me <span aria-hidden="true">↗</span></a>
-        <a class="button" href={profile.resumeFile} download="Drew-Cleaver-Resume.pdf">Download my résumé (PDF) <span aria-hidden="true">↓</span></a>
-        <a class="button" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button" href={profile.contactFile} download="Drew-Cleaver.vcf">Save My Contact Card <Icon name="download" size={17}/></a>
+        <a class="button" href={profile.bookingUrl}>Schedule a conversation <Icon name="external" size={17}/></a>
+        <a class="button" href="/contact/">Send an inquiry <Icon name="arrow" size={17}/></a>
+        <a class="button" href={`mailto:${profile.email}`}>Send me an email <Icon name="external" size={17}/></a>
+        <a class="button" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Icon name="external" size={17}/></a>
+        <a class="button" href={profile.instagramUrl} target="_blank" rel="noopener noreferrer">Follow on Instagram <Icon name="external" size={17}/></a>
+        <a class="button" href="/about/">A little about me <Icon name="arrow" size={17}/></a>
+        <a class="button" href={profile.resumeFile} download="Drew-Cleaver-Resume.pdf">Download my résumé (PDF) <Icon name="download" size={17}/></a>
+        <a class="button" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">Explore my GitHub <Icon name="external" size={17}/></a>
       </nav>
-      <p class="hello-location">{profile.contactLocation} · {profile.email}</p>
+
     </section>
   </div>
 </Base>
+
+<style>
+  .hello-wrap{margin-block:clamp(2rem,5vw,4rem)}
+  .hello-card{padding:0;margin:auto;max-width:400px;text-align:center;border:0;background:none}
+  .contact-photo{border-radius:50%;margin:auto}
+  .hello-card h1{margin:1.15rem 0 .25rem;font-size:clamp(2.45rem,10vw,3.3rem)}
+  .hello-card .intro,.hello-location{font-size:.92rem;line-height:1.55;margin:.22rem 0;color:var(--color-muted)}
+  .hello-actions{gap:.65rem;margin-top:1.6rem}
+  .hello-actions .button{justify-content:space-between;min-height:52px;padding:.85rem 1.15rem;border-radius:6px;text-align:left}
+</style>
