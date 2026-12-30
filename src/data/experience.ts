@@ -1,5 +1,7 @@
 // The sales total spans both employers. Account revenue, project wins and territory profit are separate measures.
 export const oilfieldSales = '$75 million';
+export const specTeslaCaption = 'My Gridlife time attack Spec Tesla R&D project supported by Michelin, Sabelt, & several key component suppliers.';
+
 export const experience = [
   {
     org: 'Higher Hangers',

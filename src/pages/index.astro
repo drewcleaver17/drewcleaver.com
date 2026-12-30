@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
 import Invitation from '../components/Invitation.astro';
 import { profile } from '../data/profile';
-import { oilfieldSales } from '../data/experience';
+import { oilfieldSales, specTeslaCaption } from '../data/experience';
 import { Image } from 'astro:assets';
 import patent from '../assets/work/compact-hanger.webp';
 import car from '../assets/about/2023-10-07_ea_cota_rp_3551.jpeg';
@@ -49,7 +49,7 @@ import car from '../assets/about/2023-10-07_ea_cota_rp_3551.jpeg';
     </div>
     <figure>
       <Image class="dc-photo" src={car} alt="My green number 718 Tesla Model 3 riding the curb at Circuit of the Americas" widths={[480,840,1230]} sizes="(min-width: 760px) 45vw, 90vw" format="webp" quality={86} loading="lazy"/>
-      <figcaption class="dc-caption">My No. 718 at Circuit of the Americas in Austin.</figcaption>
+      <figcaption class="dc-caption">{specTeslaCaption}</figcaption>
     </figure>
   </section>
   <Invitation />
