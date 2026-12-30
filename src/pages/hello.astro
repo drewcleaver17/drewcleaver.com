@@ -6,7 +6,7 @@ import { profile } from '../data/profile';
 <Base title="Good to meet you" description="Stay in touch with Drew Cleaver. Save his contact, send an email, or get to know his work." compact>
   <div class="hello-wrap">
     <section class="hello-card" aria-labelledby="hello-title">
-      <img class="contact-photo" width="84" height="84" src="/images/drew-cleaver.jpg" alt="" />
+      <img class="contact-photo" width="84" height="84" src={profile.portrait} alt="" />
       <h1 id="hello-title">{profile.name}</h1>
       <p class="intro">{profile.roles}</p>
       <p class="hello-location">{profile.contactLocation}</p>
