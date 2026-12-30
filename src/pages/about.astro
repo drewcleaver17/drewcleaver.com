@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
-import { experience } from '../data/experience';
+import { experience, specTeslaCaption } from '../data/experience';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import Invitation from '../components/Invitation.astro';
@@ -74,7 +74,7 @@ const sizes = '(min-width: 850px) 41vw, 90vw';
         </figure>
         <figure>
           <Image class="dc-photo" src={greenModel3} alt="My green No. 718 Tesla Model 3 driving over the curbing at COTA" widths={[480,920,1280]} sizes={sizes} loading="lazy" format="webp" quality={85}/>
-          <figcaption class="dc-caption">The green No. 718 at Circuit of the Americas.</figcaption>
+          <figcaption class="dc-caption">{specTeslaCaption}</figcaption>
         </figure>
         <figure>
           <Image class="dc-photo" src={modelY} alt="A blue Model Y cornering with the inside front wheel off the track" widths={[480,920,1280]} sizes={sizes} loading="lazy" format="webp" quality={85}/>
