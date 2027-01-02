@@ -1,16 +1,16 @@
-import {btn,esc,icon,print,form,go} from './app.js'
+import {btn,esc,icon,print,form,go} from './app.js?v=2.1'
 const trial=()=>btn('workspace','Explore the employer view')
-const sampleLink=()=>btn('sample','View sample report','secondary','doc')
+const sampleLink=()=>btn('sample','View sample report','plain','arrow')
 const tag=x=>`<div class="eyebrow">${x}</div>`
 export function home(root){
  const contours=Array.from({length:34},(_,i)=>`<path d="M${-190+i*10} -30 C${200+i*10} 134 ${-300+i*14} 305 ${55+i*10} 527 M${203+i*10} -50 C${690+i*8} 127 ${220+i*10} 330 ${531+i*9} 537"/>`).join('')
  root.innerHTML=`<div class="wrap hero">
  <section class="pitch">
  <div class="eyebrow dash">Strategic accounts</div>
- <h1>See how people<br>work <em>with AI.</em></h1>
+ <h1>See how people<br>work with AI.</h1>
  <p>Give a sales candidate an AI-drafted offer. See what they check, what they change, and what they’re willing to promise a customer.</p>
  <div class="row">${btn('demo','Try the demo','','play')}${sampleLink()}</div>
- <div class="small muted demo-note">About 90 seconds &nbsp; · &nbsp; Try both sides</div>
+ <div class="small muted demo-note">${icon("time",17)}About 90 seconds &nbsp; · &nbsp; Try both sides</div>
  </section>
  <section class="showcase" aria-label="Example decision record">
  <svg class="engrave" viewBox="0 0 600 470" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">${contours}</svg>
@@ -25,9 +25,9 @@ export function home(root){
  </section>
  </div>
  <section class="under"><div class="wrap">
- <div class="spread"><h2>Inside the work sample</h2><a class="textlink" href="#method">How the review works</a></div>
+ <div class="spread"><h2>Inside the work sample</h2><a class="textlink" href="#method">How the review works ${icon("arrow",17)}</a></div>
  <div class="steps">${[['doc','Start with the same brief','Each person gets the account file, a draft to check, and the same tools.'],['edit','Change one constraint','After the first decision is saved, the buyer changes the terms. See how the offer evolves.'],['chat','Ask a better question','Read the work first. Then inspect the evidence and choose what to ask in the interview.']].map(([i,t,p])=>`<div>${icon(i,26)}<h3>${t}</h3><p>${p}</p></div>`).join('')}</div></div></section>
- <div class="wrap invitation spread"><div>${tag('The employer view')}<h2>What would you ask in the interview?</h2><p>Review the decisions behind the final offer.</p></div><div class="row">${trial()}${btn('pricing','Pilot terms','secondary')}</div></div>`
+ <div class="wrap invitation spread"><div>${tag('The employer view')}<h2>What would you ask in the interview?</h2><p>Review the decisions behind the final offer.</p></div><div class="row">${trial()}${btn('pricing','Pilot terms','plain','arrow')}</div></div>`
 }
 const demos=[
  {title:'Would you promise Friday?',body:'A buyer needs 600 units this week. The warehouse has 420 units ready. Another 180 are due Monday. Only stock on hand can ship today. The carrier can deliver today’s shipment on Friday.',quote:'“All 600 will ship today for Friday delivery.”',options:['Confirm all 600 for Friday.','Offer 420 for Friday and ask about the remaining 180.','Decline the entire order.']},
